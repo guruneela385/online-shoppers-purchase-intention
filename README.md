@@ -1,59 +1,136 @@
-# Online Shoppers Purchasing Intention Prediction
 
-## Overview
-This project predicts whether an online shopping session will result in a purchase
-based on user behavior and session-level attributes. The objective is to help
-e-commerce platforms identify high-intent users and improve conversion rates.
+# 🛒 Online Shoppers Purchase Prediction
 
-## Objective
-- Predict purchase intention (Revenue: True/False)
-- Analyze user behavior patterns influencing conversions
-- Identify key features impacting purchase decisions
+## 📌 Project Overview
 
-## Dataset
-- Source: UCI Machine Learning Repository
-- Records: ~12,330 online shopping sessions
-- Target Variable: Revenue
+This project predicts whether a website visitor is likely to make a purchase based on their browsing behavior on an e-commerce website.
 
-Key features include browsing behavior (PageValues, BounceRates, ExitRates),
-session duration, visitor type, and time-based attributes.
+Using machine learning, the system analyzes session data such as:
 
-## Methodology
-- Exploratory Data Analysis (EDA)
-- Handling class imbalance
-- Encoding categorical variables
-- Model building using Logistic Regression and Random Forest
-- Model evaluation using Precision, Recall, F1-score, and ROC-AUC
+* number of product pages visited
+* time spent on pages
+* bounce rate
+* exit rate
+* page value
 
-## Results
-- Random Forest outperformed Logistic Regression by capturing non-linear
-  relationships in user behavior
-- PageValues, ProductRelated_Duration, and ExitRates were key predictors
-  of purchase intent
+A trained **Random Forest model** predicts whether the visitor will likely complete a purchase.
 
-## Tools & Technologies
-- Python
-- Pandas, NumPy
-- Matplotlib, Seaborn
-- Scikit-learn
-- Jupyter Notebook
+The project also includes a **Streamlit web application** where users can enter browsing behavior and instantly see the prediction and purchase probability.
 
-## Project Structure
+---
+
+## ⚙️ Technologies Used
+
+* Python
+* Pandas
+* Scikit-Learn
+* Joblib
+* Streamlit
+
+---
+
+## 📊 Dataset
+
+Dataset used: **Online Shoppers Purchasing Intention Dataset**
+
+It contains **12,000+ user sessions** with features describing browsing behavior and whether the session resulted in a purchase.
+
+Target variable:
+
 ```
-online-shoppers-purchase-intention/
-├── README.md                                        # Project documentation
-├── online_shoppers_intention.csv                   # Dataset
-└── Online_Shoppers_Purchasing_Intention_Prediction.ipynb  # Main analysis notebook
+Revenue
 ```
 
+* `1` → Purchase
+* `0` → No Purchase
 
-## Conclusion
-This project demonstrates how machine learning can be applied to analyze
-user behavior and predict purchase intent, providing actionable insights
-for e-commerce conversion optimization.
+---
 
-## Acknowledgment
-Dataset sourced from the UCI Machine Learning Repository.
+## 🚀 Features
 
-## Contact
-For questions or suggestions about this project, feel free to reach out.
+* Data preprocessing and analysis
+* Machine Learning model training
+* Random Forest classifier
+* Model saved using Joblib
+* Interactive Streamlit web application
+* Purchase probability prediction
+
+---
+
+## 🖥️ How to Run the Project
+
+### 1️⃣ Clone the repository
+
+```
+git clone https://github.com/guruneela385/online-shoppers-purchase-intention.git
+```
+
+### 2️⃣ Install dependencies
+
+```
+pip install streamlit pandas scikit-learn joblib
+```
+
+### 3️⃣ Run the Streamlit application
+
+```
+streamlit run app.py
+```
+
+Then open the browser at:
+
+```
+http://localhost:8501
+```
+
+---
+
+## 🧠 Example Prediction
+
+Input browsing behavior such as:
+
+```
+Product Pages Viewed: 15
+Product Page Duration: 500 seconds
+Bounce Rate: 0.02
+Exit Rate: 0.05
+```
+
+Output:
+
+```
+User is likely to make a purchase
+Purchase Probability: 78%
+```
+
+---
+
+## 📁 Project Structure
+
+```
+online-shoppers-purchase-intention
+│
+├── app.py
+├── model.pkl
+├── online_shoppers_intention.csv
+├── Online_Shoppers_Purchasing_Intention_Prediction.ipynb
+└── README.md
+```
+
+---
+
+## 🎯 Future Improvements
+
+* Add feature importance visualization
+* Deploy the application online
+* Improve model performance with hyperparameter tuning
+
+---
+
+## 👩‍💻 Author
+
+**Neela**
+
+GitHub:
+https://github.com/guruneela385
+
